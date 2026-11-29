@@ -50,7 +50,12 @@
   <main class="{% if page.full %}full{% else %}wrap{% if page.wide %} wide{% endif %}{% endif %}">
     {{ content }}
     {% assign order = "weekly-insights-report|Weekly Insights Report,visual-merchandising|Visual Merchandising,competitor-study|Competitor Study,asoo-design|Asoo Design,fabric-workbook|Fabric Workbook,daydreams|Daydreams" | split: "," %}
-    {% if page.url contains '/projects/' and page.url != '/projects/' %}
+    {% if page.parent_url %}
+      <nav class="page-foot" aria-label="Project navigation">
+        <a href="{{ page.parent_url | relative_url }}">← {{ page.parent_title }}</a>
+        <a href="{{ page.next_url | relative_url }}">Next: {{ page.next_title }} →</a>
+      </nav>
+    {% elsif page.url contains '/projects/' and page.url != '/projects/' %}
       {% for item in order %}{% assign parts = item | split: "|" %}{% assign u = '/projects/' | append: parts[0] | append: '/' %}{% if u == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
       {% assign nidx = idx | plus: 1 | modulo: order.size %}{% assign nparts = order[nidx] | split: "|" %}
       <nav class="page-foot" aria-label="Project navigation">

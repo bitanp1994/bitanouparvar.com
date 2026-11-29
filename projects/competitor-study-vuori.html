@@ -1,0 +1,26 @@
+---
+layout: default
+title: "Vuori vs lululemon Men's"
+wide: true
+permalink: /projects/competitor-study/vuori/
+parent_url: /projects/competitor-study/
+parent_title: Competitor Study
+next_url: /projects/competitor-study/alo-yoga/
+next_title: Alo Yoga up close
+---
+<div class="csx">
+<article class="page">
+  <p class="eyebrow"><a href="{{ '/projects/' | relative_url }}">Projects</a> / <a href="{{ '/projects/competitor-study/' | relative_url }}">Competitor Study</a></p>
+  <h1>Vuori vs lululemon Men's</h1>
+  <p class="lede">Vuori is lululemon's closest rival in men's lifestyle. Here are its core men's collections next to their closest lululemon franchises: price range, styles and fabric.</p>
+</article>
+
+<section class="cs-sec">
+  <iframe id="vuori-frame" class="cs-embed" src="{{ '/assets/vuori-mens.html' | relative_url }}" title="Vuori vs lululemon Men's comparison" loading="lazy" style="width:100%;border:0;display:block;min-height:1200px"></iframe>
+  <script>
+    window.addEventListener("message", function (e) {
+      if (e.data && e.data.vuoriHeight) document.getElementById("vuori-frame").style.height = e.data.vuoriHeight + "px";
+    });
+  </script>
+</section>
+</div>
